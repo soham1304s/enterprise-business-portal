@@ -1,0 +1,315 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// USER & ROLE MANAGEMENT
+// ==========================================
+
+enum RoleType {
+  SUPER_ADMIN
+  HR_ADMIN
+  FINANCE_ADMIN
+  MARKETING_ADMIN
+  SUPPORT_TEAM
+  EMPLOYER
+  JOB_SEEKER
+  BUSINESS_OWNER
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  role      RoleType @default(JOB_SEEKER)
+  isApproved Boolean @default(true)
+  phone     String?
+  company   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  jobsPosted    Job[]         @relation("EmployerJobs")
+  applications  Application[] @relation("CandidateApplications")
+  tickets       Ticket[]      @relation("UserTickets")
+  invoices      Invoice[]     @relation("UserInvoices")
+  leads         Lead[]        @relation("AssignedLeads")
+  crmActivities CrmActivity[] @relation("UserActivities")
+  tasks         Task[]        @relation("AssignedTasks")
+  meetings      Meeting[]     @relation("UserMeetings")
+  notifications Notification[] @relation("UserNotifications")
+  posts         Post[]        @relation("AuthorPosts")
+  employee      Employee?     @relation("UserEmployee")
+}
+
+model Post {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  content     String
+  coverImage  String?
+  published   Boolean  @default(false)
+  authorId    String
+  author      User     @relation("AuthorPosts", fields: [authorId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation("UserNotifications", fields: [userId], references: [id])
+  title     String
+  message   String
+  type      String   @default("INFO") // INFO, SUCCESS, WARNING, ERROR
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+// ==========================================
+// HR & RECRUITMENT SYSTEM
+// ==========================================
+
+model Job {
+  id           String        @id @default(uuid())
+  title        String
+  description  String
+  department   String
+  location     String
+  salary       String?
+  type         String // Full-time, Part-time, Contract
+  status       String        @default("OPEN") // OPEN, CLOSED
+  employerId   String
+  employer     User          @relation("EmployerJobs", fields: [employerId], references: [id])
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  applications Application[]
+}
+
+model Application {
+  id        String   @id @default(uuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id])
+  userId    String
+  user      User     @relation("CandidateApplications", fields: [userId], references: [id])
+  resumeUrl String
+  status    String   @default("APPLIED") // APPLIED, REVIEWING, INTERVIEW, HIRED, REJECTED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// CRM & LEAD MANAGEMENT
+// ==========================================
+
+model Lead {
+  id         String        @id @default(uuid())
+  name       String
+  email      String
+  phone      String?
+  source     String // Website, Chatbot, Referral
+  status     String        @default("NEW") // NEW, CONTACTED, QUALIFIED, CONVERTED, LOST
+  score      Int           @default(0)
+  assignedTo String?
+  assignee   User?         @relation("AssignedLeads", fields: [assignedTo], references: [id])
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  activities CrmActivity[]
+}
+
+model CrmActivity {
+  id          String   @id @default(uuid())
+  leadId      String
+  lead        Lead     @relation(fields: [leadId], references: [id])
+  userId      String
+  user        User     @relation("UserActivities", fields: [userId], references: [id])
+  type        String // CALL, EMAIL, MEETING, NOTE
+  description String
+  createdAt   DateTime @default(now())
+}
+
+model Task {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  status      String    @default("PENDING") // PENDING, IN_PROGRESS, COMPLETED
+  dueDate     DateTime?
+  assigneeId  String
+  assignee    User      @relation("AssignedTasks", fields: [assigneeId], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Meeting {
+  id        String   @id @default(uuid())
+  title     String
+  startTime DateTime
+  endTime   DateTime
+  link      String?
+  hostId    String
+  host      User     @relation("UserMeetings", fields: [hostId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+// ==========================================
+// FINANCE & PAYMENT SYSTEM
+// ==========================================
+
+model Service {
+  id          String    @id @default(uuid())
+  name        String
+  description String
+  price       Float
+  category    String // HR, Marketing, Finance, General
+  invoices    Invoice[]
+  createdAt   DateTime  @default(now())
+}
+
+model Invoice {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation("UserInvoices", fields: [userId], references: [id])
+  serviceId String
+  service   Service   @relation(fields: [serviceId], references: [id])
+  amount    Float
+  status    String    @default("PENDING") // PENDING, PAID, CANCELLED
+  dueDate   DateTime
+  pdfUrl    String?
+  payments  Payment[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Payment {
+  id            String   @id @default(uuid())
+  invoiceId     String
+  invoice       Invoice  @relation(fields: [invoiceId], references: [id])
+  amount        Float
+  method        String // STRIPE, RAZORPAY, PAYPAL
+  transactionId String   @unique
+  status        String   @default("SUCCESS") // SUCCESS, FAILED, PENDING
+  createdAt     DateTime @default(now())
+}
+
+// ==========================================
+// SUPPORT & TICKETING
+// ==========================================
+
+model Ticket {
+  id          String   @id @default(uuid())
+  subject     String
+  description String
+  status      String   @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED, CLOSED
+  priority    String   @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  userId      String
+  user        User     @relation("UserTickets", fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ==========================================
+// MARKETING SYSTEM
+// ==========================================
+
+model Campaign {
+  id             String   @id @default(uuid())
+  name           String
+  platform       String   // GOOGLE, FACEBOOK, LINKEDIN
+  status         String   @default("ACTIVE") // ACTIVE, PAUSED, COMPLETED
+  budget         Float
+  spent          Float    @default(0)
+  leadsGenerated Int      @default(0)
+  startDate      DateTime @default(now())
+  endDate        DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model MarketingAnalytics {
+  id             String   @id @default(uuid())
+  month          String   // "Jan", "Feb" etc
+  year           Int
+  visitors       Int
+  leads          Int
+  conversionRate Float
+  createdAt      DateTime @default(now())
+}
+
+// ==========================================
+// EMPLOYEE MANAGEMENT
+// ==========================================
+
+model Employee {
+  id            String   @id @default(uuid())
+  userId        String?  @unique
+  user          User?    @relation("UserEmployee", fields: [userId], references: [id], onDelete: SetNull)
+  employeeId    String   @unique // e.g., NJ001, NJ002
+  firstName     String
+  lastName      String
+  email         String   @unique
+  personalEmail String?
+  phone         String?
+  dob           DateTime?
+  maritalStatus String?
+  bloodGroup    String?
+  designation   String?
+  joiningDate   DateTime?
+  hardSkill     String?
+  softSkill     String?
+  type          String   @default("Full Time") // Full Time, Part Time, Contract
+  department    String
+  salary        String?
+  status        String   @default("Active") // Active, Inactive, On Leave
+  gender        String?
+  avatarUrl     String?
+
+  // Complex nested objects stored as JSON
+  identityDocs  Json?
+  addresses     Json?
+  education     Json?
+  bankDetails   Json?
+  salaryDocs    Json?
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  managerId     String?
+  manager       Employee?  @relation("EmployeeToManager", fields: [managerId], references: [id])
+  directReports Employee[] @relation("EmployeeToManager")
+
+  assets        Asset[]
+}
+
+// ==========================================
+// SETTINGS & CONFIGURATION
+// ==========================================
+
+model Holiday {
+  id          String   @id @default(uuid())
+  name        String
+  date        DateTime
+  description String?
+  type        String   @default("Official") // Official, Optional
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Asset {
+  id           String   @id @default(uuid())
+  name         String
+  category     String   // Laptop, Monitor, Software, etc.
+  serialNumber String?
+  status       String   @default("Available") // Available, Assigned, Maintenance
+  assignedToId String?
+  assignedTo   Employee? @relation(fields: [assignedToId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}

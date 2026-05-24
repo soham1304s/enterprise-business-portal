@@ -1,0 +1,378 @@
+
+> frontend@0.1.0 lint
+> eslint
+
+
+/home/soham/Documents/internship/project new/frontend/src/app/(auth)/login/page.tsx
+   44:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  118:14  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/(auth)/register/page.tsx
+  47:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/about/page.tsx
+  24:72  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  24:89  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/blog/[slug]/page.tsx
+  15:36  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  90:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/soham/Documents/internship/project new/frontend/src/app/blog/page.tsx
+  14:38  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  76:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/soham/Documents/internship/project new/frontend/src/app/careers/[jobId]/page.tsx
+   20:34  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  131:46  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/careers/page.tsx
+   9:10  warning  'Button' is defined but never used                               @typescript-eslint/no-unused-vars
+  12:36  error    Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  49:15  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/contact/page.tsx
+  15:61  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/admin/page.tsx
+   6:10  warning  'Button' is defined but never used        @typescript-eslint/no-unused-vars
+  13:38  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  14:46  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/client/page.tsx
+   6:28  warning  'CreditCard' is defined but never used                           @typescript-eslint/no-unused-vars
+   6:40  warning  'Download' is defined but never used                             @typescript-eslint/no-unused-vars
+  76:24  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/crm/page.tsx
+   6:29  warning  'CardHeader' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @typescript-eslint/no-unused-vars
+   6:41  warning  'CardTitle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+   8:16  warning  'GripVertical' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+  28:38  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-explicit-any
+  35:5   error    Error: Cannot access variable before it is declared
+
+`fetchLeads` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/crm/page.tsx:35:5
+  33 |
+  34 |   useEffect(() => {
+> 35 |     fetchLeads();
+     |     ^^^^^^^^^^ `fetchLeads` accessed before it is declared
+  36 |   }, [isAuthenticated]);
+  37 |
+  38 |   const fetchLeads = async () => {
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/crm/page.tsx:38:3
+  36 |   }, [isAuthenticated]);
+  37 |
+> 38 |   const fetchLeads = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 39 |     if (!isAuthenticated) return;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 40 |     try {
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 47 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 48 |   };
+     | ^^^^^ `fetchLeads` is declared here
+  49 |
+  50 |   const handleStatusChange = async (leadId: string, newStatus: string) => {
+  51 |     // Optimistic UI update  react-hooks/immutability
+  36:6   warning  React Hook useEffect has a missing dependency: 'fetchLeads'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-hooks/exhaustive-deps
+  55:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/employees/page.tsx
+   14:46  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+   15:38  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+   35:5   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/employees/page.tsx:35:5
+  33 |
+  34 |   useEffect(() => {
+> 35 |     fetchData();
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  36 |   }, []);
+  37 |
+  38 |   const handleDelete = async (id: string) => {  react-hooks/set-state-in-effect
+  108:61  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/finance/page.tsx
+   7:10  warning  'DollarSign' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+  20:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-explicit-any
+  26:5   error    Error: Cannot access variable before it is declared
+
+`fetchInvoices` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/finance/page.tsx:26:5
+  24 |
+  25 |   useEffect(() => {
+> 26 |     fetchInvoices();
+     |     ^^^^^^^^^^^^^ `fetchInvoices` accessed before it is declared
+  27 |   }, []);
+  28 |
+  29 |   const fetchInvoices = async () => {
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/finance/page.tsx:29:3
+  27 |   }, []);
+  28 |
+> 29 |   const fetchInvoices = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |     try {
+     | ^^^^^^^^^
+> 31 |       const data = await financeService.getInvoices();
+     | ^^^^^^^^^
+> 32 |       setInvoices(data);
+     | ^^^^^^^^^
+> 33 |     } catch (error) {
+     | ^^^^^^^^^
+> 34 |       console.error("Failed to fetch invoices", error);
+     | ^^^^^^^^^
+> 35 |     } finally {
+     | ^^^^^^^^^
+> 36 |       setLoading(false);
+     | ^^^^^^^^^
+> 37 |     }
+     | ^^^^^^^^^
+> 38 |   };
+     | ^^^^^ `fetchInvoices` is declared here
+  39 |
+  40 |   const handleStatusChange = async (id: string, newStatus: string) => {
+  41 |     setInvoices(prev => prev.map(inv => inv.id === id ? { ...inv, status: newStatus } : inv));  react-hooks/immutability
+  44:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   @typescript-eslint/no-unused-vars
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/hr/page.tsx
+    6:29  warning  'CardHeader' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            @typescript-eslint/no-unused-vars
+    6:41  warning  'CardTitle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+    8:16  warning  'Users' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   21:36  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+   28:48  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+   29:48  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+   33:5   error    Error: Cannot access variable before it is declared
+
+`fetchJobs` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/hr/page.tsx:33:5
+  31 |
+  32 |   useEffect(() => {
+> 33 |     fetchJobs();
+     |     ^^^^^^^^^ `fetchJobs` accessed before it is declared
+  34 |   }, [isAuthenticated]);
+  35 |
+  36 |   const fetchJobs = async () => {
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/hr/page.tsx:36:3
+  34 |   }, [isAuthenticated]);
+  35 |
+> 36 |   const fetchJobs = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 37 |     try {
+     | ^^^^^^^^^
+> 38 |       const data = await hrService.getJobs();
+     | ^^^^^^^^^
+> 39 |       setJobs(data);
+     | ^^^^^^^^^
+> 40 |     } catch (error) {
+     | ^^^^^^^^^
+> 41 |       console.error("Failed to fetch jobs", error);
+     | ^^^^^^^^^
+> 42 |     } finally {
+     | ^^^^^^^^^
+> 43 |       setLoading(false);
+     | ^^^^^^^^^
+> 44 |     }
+     | ^^^^^^^^^
+> 45 |   };
+     | ^^^^^ `fetchJobs` is declared here
+  46 |
+  47 |   const handleCreateJob = async (e: React.FormEvent) => {
+  48 |     e.preventDefault();  react-hooks/immutability
+   59:44  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  126:79  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   react/no-unescaped-entities
+  170:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/marketing/page.tsx
+  10:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/page.tsx
+   6:41  warning  'CartesianGrid' is defined but never used                        @typescript-eslint/no-unused-vars
+  40:59  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  40:66  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/support/page.tsx
+  10:42  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  14:5   error  Error: Cannot access variable before it is declared
+
+`fetchTickets` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/support/page.tsx:14:5
+  12 |
+  13 |   useEffect(() => {
+> 14 |     fetchTickets();
+     |     ^^^^^^^^^^^^ `fetchTickets` accessed before it is declared
+  15 |   }, []);
+  16 |
+  17 |   const fetchTickets = async () => {
+
+/home/soham/Documents/internship/project new/frontend/src/app/dashboard/support/page.tsx:17:3
+  15 |   }, []);
+  16 |
+> 17 |   const fetchTickets = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |     try {
+     | ^^^^^^^^^
+> 19 |       const response = await api.get('/support');
+     | ^^^^^^^^^
+> 20 |       setTickets(response.data);
+     | ^^^^^^^^^
+> 21 |     } catch (error) {
+     | ^^^^^^^^^
+> 22 |       console.error("Failed to fetch tickets", error);
+     | ^^^^^^^^^
+> 23 |     } finally {
+     | ^^^^^^^^^
+> 24 |       setLoading(false);
+     | ^^^^^^^^^
+> 25 |     }
+     | ^^^^^^^^^
+> 26 |   };
+     | ^^^^^ `fetchTickets` is declared here
+  27 |
+  28 |   const handleStatusChange = async (id: string, newStatus: string) => {
+  29 |     try {  react-hooks/immutability
+
+/home/soham/Documents/internship/project new/frontend/src/app/forgot-password/page.tsx
+  25:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/page.tsx
+  117:62  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  187:28  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  211:34  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  211:43  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/pricing/page.tsx
+  56:47  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+/home/soham/Documents/internship/project new/frontend/src/app/pricing/page.tsx:56:47
+  54 |         amount: plan.price,
+  55 |         currency: "USD",
+> 56 |         receipt: `receipt_plan_${plan.name}_${Date.now()}`
+     |                                               ^^^^^^^^^^ Cannot call impure function
+  57 |       });
+  58 |
+  59 |       const orderData = orderResponse.data;  react-hooks/purity
+  69:44  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+  94:44  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/reset-password/page.tsx
+  24:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/home/soham/Documents/internship/project new/frontend/src/app/reset-password/page.tsx:24:7
+  22 |   useEffect(() => {
+  23 |     if (!token) {
+> 24 |       setError("Invalid or missing reset token.");
+     |       ^^^^^^^^ Avoid calling setState() directly within an effect
+  25 |     }
+  26 |   }, [token]);
+  27 |  react-hooks/set-state-in-effect
+  42:19  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/services/crm/page.tsx
+  45:69   error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  45:115  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/app/sitemap.ts
+  32:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/app/testimonials/page.tsx
+  29:80  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  29:90  error  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+/home/soham/Documents/internship/project new/frontend/src/components/ThemeToggle.tsx
+  6:10  warning  'Button' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/soham/Documents/internship/project new/frontend/src/components/layout/Navbar.tsx
+  12:10  warning  'isMegaMenuOpen' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  12:26  warning  'setIsMegaMenuOpen' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/soham/Documents/internship/project new/frontend/src/components/layout/NotificationBell.tsx
+   4:16  warning  'Check' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  11:54  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+  15:5   error    Error: Cannot access variable before it is declared
+
+`fetchNotifications` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+/home/soham/Documents/internship/project new/frontend/src/components/layout/NotificationBell.tsx:15:5
+  13 |
+  14 |   useEffect(() => {
+> 15 |     fetchNotifications();
+     |     ^^^^^^^^^^^^^^^^^^ `fetchNotifications` accessed before it is declared
+  16 |     // Poll every 30 seconds
+  17 |     const interval = setInterval(fetchNotifications, 30000);
+  18 |     return () => clearInterval(interval);
+
+/home/soham/Documents/internship/project new/frontend/src/components/layout/NotificationBell.tsx:21:3
+  19 |   }, []);
+  20 |
+> 21 |   const fetchNotifications = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |     try {
+     | ^^^^^^^^^
+> 23 |       const res = await api.get("/notifications");
+     | ^^^^^^^^^
+> 24 |       setNotifications(res.data);
+     | ^^^^^^^^^
+> 25 |       setUnreadCount(res.data.filter((n: any) => !n.isRead).length);
+     | ^^^^^^^^^
+> 26 |     } catch (error) {
+     | ^^^^^^^^^
+> 27 |       console.error("Failed to fetch notifications", error);
+     | ^^^^^^^^^
+> 28 |     }
+     | ^^^^^^^^^
+> 29 |   };
+     | ^^^^^ `fetchNotifications` is declared here
+  30 |
+  31 |   const markAsRead = async (id: string) => {
+  32 |     try {  react-hooks/immutability
+  25:42  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/lib/loadRazorpay.ts
+  8:20  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/services/authService.ts
+  4:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  8:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/services/crmService.ts
+  8:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/services/employeeService.ts
+  12:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/services/financeService.ts
+  8:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/services/hrService.ts
+  12:30  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  16:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/home/soham/Documents/internship/project new/frontend/src/services/marketingService.ts
+  12:32  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 83 problems (62 errors, 21 warnings)
+

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { getUserNotifications, markAsRead, markAllAsRead } from '../controllers/notificationController';
+import { authenticateToken } from '../middlewares/authMiddleware';
+
+const router = Router();
+
+router.use(authenticateToken);
+
+router.get('/', getUserNotifications);
+router.put('/read-all', markAllAsRead);
+router.put('/:id/read', markAsRead);
+
+export default router;
